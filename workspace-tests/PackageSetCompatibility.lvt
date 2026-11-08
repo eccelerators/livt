@@ -6,6 +6,7 @@ using Livt.Crypto.Hash
 using Livt.Math.FixedPoint
 using Livt.ML.Activation
 using Livt.Net
+using Livt.Signal.Stream
 using Livt.Utils.Hashing
 
 /**
@@ -40,8 +41,9 @@ component PackageSetCompatibility
 		valid = valid && Q7.ClampValue(200) == Q7.MAX
 		valid = valid && Sha256.BLOCK_SIZE == 64
 		valid = valid && this.relu.Apply(-3) == 0
-		valid = valid && Axi4LiteMaster.ALL_BYTES == 0b1111
+		valid = valid && Axi4LiteMaster32.ALL_BYTES == 0b1111
 		valid = valid && Crc32.BLOCK_SIZE == 16
+		valid = valid && Q15SampleEncoding.Decode(0x8000) == -32768
 
 		this.checksum.Reset()
 		this.checksum.AddByte(0x45)

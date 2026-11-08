@@ -1,3 +1,4 @@
 out/
 .livt/
 __pycache__/
+.vscode/

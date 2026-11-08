@@ -1,18 +1,19 @@
-# Livt 1.1.0 Package Set
+# Livt 1.2.1 Package Set
 
 The authoritative release pins are in [livt.toml](../livt.toml):
 
 | Package | Version |
 |---|---|
-| Livt.Base | 1.2.0 |
-| Livt.Bus | 1.0.2 |
-| Livt.Collections | 1.1.0 |
-| Livt.Crypto | 1.0.4 |
-| Livt.IO | 1.2.0 |
-| Livt.Math | 1.3.0 |
-| Livt.ML | 1.4.1 |
-| Livt.Net | 1.1.0 |
-| Livt.Utils | 1.0.2 |
+| Livt.Base | 1.2.1 |
+| Livt.Bus | 2.0.1 |
+| Livt.Collections | 1.4.2 |
+| Livt.Crypto | 1.0.5 |
+| Livt.IO | 1.8.1 |
+| Livt.Math | 1.7.2 |
+| Livt.ML | 1.6.1 |
+| Livt.Net | 1.4.1 |
+| Livt.Signal | 0.1.1 |
+| Livt.Utils | 1.1.1 |
 
 ## Verification modes
 
