@@ -4,7 +4,7 @@
 applications and larger packages one dependency that brings in the official Livt
 library packages as a tested, compatible set.
 
-The 1.2.1 package is a manifest bundle. It does not publish production source
+The 1.2.4 package is a manifest bundle. It does not publish production source
 components of its own; it pins versions of the focused library packages that
 make up the current Livt standard library and provides an integration test for
 the complete package set. Its README, changelog, and MIT license are published
@@ -14,7 +14,7 @@ alongside the package-authored discovery metadata.
 
 ```toml
 [dependencies]
-Livt = "1.2.1"
+Livt = "1.2.4"
 ```
 
 Use `Livt` when an application wants the full standard library surface. Smaller
@@ -23,23 +23,26 @@ such as `Livt.Math`, `Livt.IO`, or `Livt.Crypto`.
 
 ## 📚 Package Set
 
-`Livt 1.2.1` pins this package set for coordinated publication:
+`Livt 1.2.4` pins this package set for coordinated publication:
 
 | Package | Version | Role |
 |---|---:|---|
 | `Livt.Base` | `1.2.1` | Foundational helpers, including the `Livt.Bits` bit-manipulation namespace |
-| `Livt.Bus` | `2.0.1` | Reusable AXI4-Lite, Avalon, Wishbone, and bridge components |
-| `Livt.Collections` | `1.4.2` | Fixed-capacity queues, stacks, lists, circular buffers, and bit sets |
+| `Livt.Bus` | `2.0.2` | Reusable AXI4-Lite, Avalon, Wishbone, and bridge components |
+| `Livt.Collections` | `1.4.4` | Fixed-capacity queues, stacks, lists, circular buffers, and bit sets |
 | `Livt.Crypto` | `1.0.5` | Cryptographic primitives, hashes, MACs, KDFs, AEADs, and DRBGs |
-| `Livt.IO` | `1.8.1` | RAM, UART, I²C, SPI, and 10/100 Mbit/s Ethernet components |
-| `Livt.Math` | `1.7.2` | Numeric, fixed-point, complex, CORDIC, statistics, and approximation helpers |
-| `Livt.ML` | `1.6.1` | Fixed-size ML building blocks and approximation/reference components |
-| `Livt.Net` | `1.4.1` | Ethernet, ARP, IPv4, ICMP, TCP, checksums, and EthernetLite helpers |
-| `Livt.Signal` | `0.1.1` | Sample streams, statistics, filters, windows, rate change, transforms, NCOs, and mixers |
+| `Livt.IO` | `1.8.3` | RAM, UART, I²C, SPI, and 10/100 Mbit/s Ethernet components |
+| `Livt.Math` | `1.7.3` | Numeric, fixed-point, complex, CORDIC, statistics, and approximation helpers |
+| `Livt.ML` | `1.6.4` | Fixed-size ML building blocks and approximation/reference components |
+| `Livt.Net` | `1.4.3` | Ethernet, ARP, IPv4, ICMP, TCP, checksums, and EthernetLite helpers |
+| `Livt.Signal` | `0.1.4` | Sample streams, statistics, filters, windows, rate change, transforms, NCOs, and mixers |
 | `Livt.Utils` | `1.1.1` | General-purpose utility components such as CRC32 |
 
 The authoritative dependency pins live in [`livt.toml`](livt.toml). Keep the
 table above aligned with that manifest when preparing a new meta-package release.
+
+This release aligns direct and transitive dependencies on `Livt.IO 1.8.3` and
+`Livt.Collections 1.4.4`, including the matching ML, Net and Signal patch releases.
 
 ## 🔌 Dependency Policy
 

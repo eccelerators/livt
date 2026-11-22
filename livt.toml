@@ -1,6 +1,6 @@
 [project]
 name = "Livt"
-version = "1.2.1"
+version = "1.2.4"
 description = "A compatible set of the official Livt standard-library packages for FPGA applications."
 authors = ["Denis Vasilík"]
 repository = "https://github.com/eccelerators/livt"
@@ -14,14 +14,14 @@ website = "https://eccelerators.com"
 
 [dependencies]
 Livt.Base = "1.2.1"
-Livt.Bus = "2.0.1"
-Livt.Collections = "1.4.2"
+Livt.Bus = "2.0.2"
+Livt.Collections = "1.4.4"
 Livt.Crypto = "1.0.5"
-Livt.IO = "1.8.1"
-Livt.Math = "1.7.2"
-Livt.ML = "1.6.1"
-Livt.Net = "1.4.1"
-Livt.Signal = "0.1.1"
+Livt.IO = "1.8.3"
+Livt.Math = "1.7.3"
+Livt.ML = "1.6.4"
+Livt.Net = "1.4.3"
+Livt.Signal = "0.1.4"
 Livt.Utils = "1.1.1"
 
 [tests]

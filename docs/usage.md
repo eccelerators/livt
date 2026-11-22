@@ -6,10 +6,10 @@ Use the meta-package when an application wants the full Livt standard library:
 
 ```toml
 [dependencies]
-Livt = "1.2.1"
+Livt = "1.2.4"
 ```
 
-This brings in the package versions pinned by `Livt 1.2.1`.
+This brings in the package versions pinned by `Livt 1.2.4`.
 
 ## Focused Library Dependency
 
@@ -17,9 +17,9 @@ Reusable libraries should usually depend only on the packages they use:
 
 ```toml
 [dependencies]
-Livt.Math = "1.7.2"
-Livt.IO = "1.8.1"
-Livt.Signal = "0.1.1"
+Livt.Math = "1.7.3"
+Livt.IO = "1.8.3"
+Livt.Signal = "0.1.4"
 ```
 
 This keeps dependency boundaries clear and avoids pulling unrelated domains into

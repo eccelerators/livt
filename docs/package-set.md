@@ -1,18 +1,18 @@
-# Livt 1.2.1 Package Set
+# Livt 1.2.4 Package Set
 
 The authoritative release pins are in [livt.toml](../livt.toml):
 
 | Package | Version |
 |---|---|
 | Livt.Base | 1.2.1 |
-| Livt.Bus | 2.0.1 |
-| Livt.Collections | 1.4.2 |
+| Livt.Bus | 2.0.2 |
+| Livt.Collections | 1.4.4 |
 | Livt.Crypto | 1.0.5 |
-| Livt.IO | 1.8.1 |
-| Livt.Math | 1.7.2 |
-| Livt.ML | 1.6.1 |
-| Livt.Net | 1.4.1 |
-| Livt.Signal | 0.1.1 |
+| Livt.IO | 1.8.3 |
+| Livt.Math | 1.7.3 |
+| Livt.ML | 1.6.4 |
+| Livt.Net | 1.4.3 |
+| Livt.Signal | 0.1.4 |
 | Livt.Utils | 1.1.1 |
 
 ## Verification modes
@@ -31,6 +31,10 @@ status in its report directory. A dirty workspace remains a development snapshot
 not an immutable released dependency set.
 
 ## Ownership and release checklist
+
+For this coordinated update, publish Collections 1.4.4 first, then IO 1.8.3.
+Signal 0.1.4 requires Collections; ML 1.6.4 and Net 1.4.3 require IO.
+Publish the Livt 1.2.4 bundle after all of its pinned versions are available.
 
 Package-specific tests stay with their packages; this repository orchestrates them
 and owns cross-package compatibility tests. Compiler-language regressions belong
