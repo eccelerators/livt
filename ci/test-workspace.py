@@ -61,6 +61,21 @@ def stage_project(source, target, package_paths):
     settings["dependencies"] = rewritten
     settings.setdefault("project", {})["outdir"] = "out"
     target.mkdir(parents=True, exist_ok=True)
+    # Local dependency synchronization validates the complete package manifest,
+    # including explicitly shipped documentation and assets.
+    for entry in settings.get("publish", {}).get("files", []):
+        relative = Path(entry)
+        shipped = source / relative
+        if relative.is_absolute() or not shipped.resolve().is_relative_to(source.resolve()):
+            raise ValueError(f"Published path must stay in {source}: {relative}")
+        if not shipped.exists():
+            raise ValueError(f"Missing published path in {source}: {relative}")
+        destination = target / relative
+        if shipped.is_dir():
+            shutil.copytree(shipped, destination, dirs_exist_ok=True)
+        else:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(shipped, destination)
     (target / "livt.toml").write_text(manifest_text(settings))
     return settings
 

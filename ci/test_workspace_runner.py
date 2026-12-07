@@ -62,6 +62,27 @@ class WorkspaceRunnerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unmapped"):
                 runner.stage_project(source, source / "snapshot", {})
 
+    def test_published_files_and_directories_are_staged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, target = Path(directory) / "source", Path(directory) / "stage"
+            (source / "docs").mkdir(parents=True)
+            (source / "README.md").write_text("Package readme")
+            (source / "docs/usage.md").write_text("Usage")
+            (source / "livt.toml").write_text(
+                '[project]\nname="Test"\n[publish]\nfiles=["README.md", "docs"]\n')
+            runner.stage_project(source, target, {})
+            self.assertEqual("Package readme", (target / "README.md").read_text())
+            self.assertEqual("Usage", (target / "docs/usage.md").read_text())
+            self.assertEqual(["README.md", "docs"], runner.load(target)["publish"]["files"])
+
+    def test_published_path_escape_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            (source / "livt.toml").write_text(
+                '[project]\nname="Test"\n[publish]\nfiles=["../outside"]\n')
+            with self.assertRaisesRegex(ValueError, "Published path"):
+                runner.stage_project(source, source / "snapshot", {})
+
     def test_source_escape_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory)

@@ -27,13 +27,13 @@ such as `Livt.Math`, `Livt.IO`, or `Livt.Crypto`.
 
 | Package | Version | Role |
 |---|---:|---|
-| `Livt.Base` | `1.2.1` | Foundational helpers, including the `Livt.Bits` bit-manipulation namespace |
+| `Livt.Base` | `1.3.0` | Foundational helpers, including the `Livt.Bits` bit-manipulation namespace |
 | `Livt.Bus` | `2.0.2` | Reusable AXI4-Lite, Avalon, Wishbone, and bridge components |
-| `Livt.Collections` | `1.4.4` | Fixed-capacity queues, stacks, lists, circular buffers, and bit sets |
+| `Livt.Collections` | `1.4.5` | Fixed-capacity queues, stacks, lists, circular buffers, and bit sets |
 | `Livt.Crypto` | `1.0.5` | Cryptographic primitives, hashes, MACs, KDFs, AEADs, and DRBGs |
 | `Livt.IO` | `1.8.3` | RAM, UART, I²C, SPI, and 10/100 Mbit/s Ethernet components |
 | `Livt.Math` | `1.7.3` | Numeric, fixed-point, complex, CORDIC, statistics, and approximation helpers |
-| `Livt.ML` | `1.6.4` | Fixed-size ML building blocks and approximation/reference components |
+| `Livt.ML` | `1.6.3` | Fixed-size ML building blocks and approximation/reference components |
 | `Livt.Net` | `1.4.3` | Ethernet, ARP, IPv4, ICMP, TCP, checksums, and EthernetLite helpers |
 | `Livt.Signal` | `0.1.4` | Sample streams, statistics, filters, windows, rate change, transforms, NCOs, and mixers |
 | `Livt.Utils` | `1.1.1` | General-purpose utility components such as CRC32 |
@@ -41,8 +41,9 @@ such as `Livt.Math`, `Livt.IO`, or `Livt.Crypto`.
 The authoritative dependency pins live in [`livt.toml`](livt.toml). Keep the
 table above aligned with that manifest when preparing a new meta-package release.
 
-This release aligns direct and transitive dependencies on `Livt.IO 1.8.3` and
-`Livt.Collections 1.4.4`, including the matching ML, Net and Signal patch releases.
+The direct dependency pins use the latest published registry releases checked on
+7 December 2026. `Livt.ML 1.6.3` is the latest published ML release; the previously
+prepared `1.6.4` pin is not yet available from the registry.
 
 ## 🔌 Dependency Policy
 

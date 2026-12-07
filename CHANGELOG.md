@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Refresh the published package set with `Livt.Base 1.3.0` and
+  `Livt.Collections 1.4.5`.
+- Use `Livt.ML 1.6.3`, the latest available registry release, in place of the
+  unpublished `1.6.4` dependency pin.
+
 ## 1.2.4
 
 ### Changed
