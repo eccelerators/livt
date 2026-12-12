@@ -1,13 +1,22 @@
 # Changelog
 
-## Unreleased
+## 1.2.6 - 2026-12-11
 
 ### Changed
 
-- Refresh the published package set with `Livt.Base 1.3.0` and
-  `Livt.Collections 1.4.5`.
-- Use `Livt.ML 1.6.3`, the latest available registry release, in place of the
-  unpublished `1.6.4` dependency pin.
+- Update Livt.IO to 1.9.3 for corrected Ethernet frame checksums and receive-read completion.
+- Include Livt.Net 1.4.6 and Livt.ML 1.6.6 so direct and transitive I/O dependencies agree.
+- Other package pins and public APIs remain unchanged.
+
+## 1.2.5
+
+### Changed
+
+- Refresh the package set with `Livt.Base 1.3.0` and `Livt.Collections 1.4.6`,
+  including synchronized FIFO status checks and scheduled queue test loops.
+- Align I/O and networking dependencies with `Livt.IO 1.9.2` and `Livt.Net 1.4.5`.
+- Include `Livt.Math 1.7.4`, `Livt.ML 1.6.5`, and `Livt.Signal 0.1.5` so direct
+  and transitive arithmetic, storage, and collection dependency versions agree.
 
 ## 1.2.4
 

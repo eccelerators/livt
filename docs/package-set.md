@@ -1,4 +1,4 @@
-# Livt 1.2.4 Package Set
+# Livt 1.2.6 Package Set
 
 The authoritative release pins are in [livt.toml](../livt.toml):
 
@@ -6,13 +6,13 @@ The authoritative release pins are in [livt.toml](../livt.toml):
 |---|---|
 | Livt.Base | 1.3.0 |
 | Livt.Bus | 2.0.2 |
-| Livt.Collections | 1.4.5 |
+| Livt.Collections | 1.4.6 |
 | Livt.Crypto | 1.0.5 |
-| Livt.IO | 1.8.3 |
-| Livt.Math | 1.7.3 |
-| Livt.ML | 1.6.3 |
-| Livt.Net | 1.4.3 |
-| Livt.Signal | 0.1.4 |
+| Livt.IO | 1.9.3 |
+| Livt.Math | 1.7.4 |
+| Livt.ML | 1.6.6 |
+| Livt.Net | 1.4.6 |
+| Livt.Signal | 0.1.5 |
 | Livt.Utils | 1.1.1 |
 
 ## Verification modes
@@ -32,9 +32,20 @@ not an immutable released dependency set.
 
 ## Ownership and release checklist
 
-All direct pins above are published registry versions, checked on 7 December 2026.
-Use the published ML 1.6.3 release until a newer version is available.
-Publish the Livt 1.2.4 bundle only after verifying the resolved package set.
+The package set includes prepared releases. Before publishing Livt 1.2.6:
+
+1. Publish Livt.IO 1.9.3. Livt.Base 1.3.0, Livt.Collections 1.4.6, and
+   Livt.Math 1.7.4 are already available from the registry.
+2. Publish Livt.ML 1.6.6 and Livt.Net 1.4.6 after IO. Publish Livt.Signal 0.1.5;
+   it does not depend on IO and can be published independently.
+3. Run `livt sync` in each consumer package after its dependencies are published
+   and commit the refreshed lock files before publishing those consumers.
+4. Run `make sync` to regenerate this package's `livt.lock` using published hashes.
+5. Run `make test` to verify the pinned packages and combined compatibility test.
+6. Commit the refreshed lock file before publishing the meta-package.
+
+Workspace verification uses sibling sources and is not a substitute for these
+registry-based checks. Unpublished versions cannot have registry lock hashes yet.
 
 Package-specific tests stay with their packages; this repository orchestrates them
 and owns cross-package compatibility tests. Compiler-language regressions belong
