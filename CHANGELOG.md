@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 - 2026-12-14
+
+### Changed
+
+- Align the standard-library meta-package release version with the Livt 1.3.0 compiler.
+- Update installation examples and release documentation for Livt 1.3.0.
+- Retain the dependency versions from Livt 1.2.6; library implementations and public APIs are unchanged.
+
 ## 1.2.6 - 2026-12-11
 
 ### Changed

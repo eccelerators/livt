@@ -4,17 +4,21 @@
 applications and larger packages one dependency that brings in the official Livt
 library packages as a tested, compatible set.
 
-The 1.2.6 package is a manifest bundle. It does not publish production source
+The 1.3.0 package is a manifest bundle. It does not publish production source
 components of its own; it pins versions of the focused library packages that
 make up the current Livt standard library and provides an integration test for
 the complete package set. Its README, changelog, and MIT license are published
 alongside the package-authored discovery metadata.
 
+Livt 1.3.0 aligns the standard-library bundle's release version with the Livt
+1.3.0 compiler. It retains the dependency versions from Livt 1.2.6; this release
+does not change the underlying libraries or their public APIs.
+
 ## 📦 Package
 
 ```toml
 [dependencies]
-Livt = "1.2.6"
+Livt = "1.3.0"
 ```
 
 Use `Livt` when an application wants the full standard library surface. Smaller
@@ -23,7 +27,7 @@ such as `Livt.Math`, `Livt.IO`, or `Livt.Crypto`.
 
 ## 📚 Package Set
 
-`Livt 1.2.6` pins this package set for coordinated publication:
+`Livt 1.3.0` pins this package set:
 
 | Package | Version | Role |
 |---|---:|---|
@@ -41,11 +45,10 @@ such as `Livt.Math`, `Livt.IO`, or `Livt.Crypto`.
 The authoritative dependency pins live in [`livt.toml`](livt.toml). Keep the
 table above aligned with that manifest when preparing a new meta-package release.
 
-This release aligns direct and transitive dependencies across the package set.
-Publish Livt.IO 1.9.3 before Livt.ML 1.6.6 and Livt.Net 1.4.6, and publish
-Livt.Signal 0.1.5 before this meta-package. Livt.Math 1.7.4 is already available.
-Then run `make sync` and `make test`; workspace tests alone do not verify the
-published package set.
+Before publishing, verify that all pinned versions are available in the registry
+and run `make sync` and `make test` with the Livt 1.3.0 toolchain. Workspace tests
+alone do not verify the published package set. See the
+[release checklist](docs/package-set.md#ownership-and-release-checklist).
 
 ## 🔌 Dependency Policy
 

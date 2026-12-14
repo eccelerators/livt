@@ -6,10 +6,12 @@ Use the meta-package when an application wants the full Livt standard library:
 
 ```toml
 [dependencies]
-Livt = "1.2.6"
+Livt = "1.3.0"
 ```
 
-This brings in the package versions pinned by `Livt 1.2.6`.
+This brings in the package versions pinned by `Livt 1.3.0`, the meta-package
+release aligned with the Livt 1.3.0 compiler. Use that toolchain for release
+verification. The bundled library versions are unchanged from Livt 1.2.6.
 
 ## Focused Library Dependency
 

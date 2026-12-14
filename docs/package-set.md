@@ -1,4 +1,8 @@
-# Livt 1.2.6 Package Set
+# Livt 1.3.0 Package Set
+
+This release aligns the meta-package version with the Livt 1.3.0 compiler.
+The dependency pins are unchanged from Livt 1.2.6; individual library versions
+remain independent of the meta-package and compiler release numbers.
 
 The authoritative release pins are in [livt.toml](../livt.toml):
 
@@ -32,17 +36,16 @@ not an immutable released dependency set.
 
 ## Ownership and release checklist
 
-The package set includes prepared releases. Before publishing Livt 1.2.6:
+Before publishing Livt 1.3.0:
 
-1. Publish Livt.IO 1.9.3. Livt.Base 1.3.0, Livt.Collections 1.4.6, and
-   Livt.Math 1.7.4 are already available from the registry.
-2. Publish Livt.ML 1.6.6 and Livt.Net 1.4.6 after IO. Publish Livt.Signal 0.1.5;
-   it does not depend on IO and can be published independently.
-3. Run `livt sync` in each consumer package after its dependencies are published
-   and commit the refreshed lock files before publishing those consumers.
-4. Run `make sync` to regenerate this package's `livt.lock` using published hashes.
-5. Run `make test` to verify the pinned packages and combined compatibility test.
-6. Commit the refreshed lock file before publishing the meta-package.
+1. Use the Livt 1.3.0 toolchain for release verification.
+2. Confirm that every pinned dependency version is available in the registry.
+   Unchanged dependencies do not need to be republished for this release.
+3. Run `make sync` to synchronize the published package set and refresh
+   `livt.lock` if needed.
+4. Run `make test` to verify the pinned packages and combined compatibility test.
+5. Review and commit the manifest, release documentation, and any lock-file
+   changes before publishing the meta-package.
 
 Workspace verification uses sibling sources and is not a substitute for these
 registry-based checks. Unpublished versions cannot have registry lock hashes yet.
